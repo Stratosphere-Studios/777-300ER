@@ -1,10 +1,10 @@
-Animation daterefs(Nathroxer area):
+Animation datarefs(Nathroxer area):
 Strato/777/cockpit/switches/pass_sgn(0 off, 1 auto 2 on)
 Strato/777/cockpit/switches/no_smok(same as pass_sgn)
 Strato/777/cockpit/switches/altn_flaps --alternate flaps push button on the pedestal. 1 pressed, 0 not pressed
 Strato/777/cockpit/switches/altn_re -- alternate retract/extend switch(-1 retract, 0 off, 1 deploy)
 Strato/777/cockpit/switches/autothr_arm_l - autothrottle left arm(0 down, 1 up)
-Strato/777/cockpit/switches/autothr_arm_l - autothrottle right arm
+Strato/777/cockpit/switches/autothr_arm_r - autothrottle right arm
 
 Lights(also Nathroxer area ig):
 Strato/777/cabin/lights/pass_sgn --seatbelts sign in the cabin
