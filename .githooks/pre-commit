@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+BRANCH="$(git branch --show-current)"
+COMMIT="$(git rev-list --count HEAD)"
+printf 'Branch: %s\nCommit: %s\n' "$BRANCH" "$(expr $COMMIT + 1)" > version.txt
+git add version.txt
