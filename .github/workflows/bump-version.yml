@@ -2,27 +2,53 @@ name: bump-version
 on:
   push:
     branches: ['**']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: bump-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   bump:
+    if: >-
+      github.event_name == 'workflow_dispatch' || (
+        github.actor != 'github-actions[bot]' &&
+        !github.event.deleted &&
+        !contains(github.event.head_commit.modified, 'version.txt') &&
+        !contains(github.event.head_commit.added, 'version.txt')
+      )
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
       - name: Bump version
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -euo pipefail
+
+          git clone \
+            --branch "$BRANCH" \
+            --single-branch \
+            --no-tags \
+            --filter=tree:0 \
+            --sparse \
+            --no-checkout \
+            "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" .
+
+          git sparse-checkout set --no-cone /version.txt
+          git checkout "$BRANCH"
+
           printf 'Branch: %s\nCommit: %s\n' "$BRANCH" "$(( $(git rev-list --count HEAD) + 1 ))" > version.txt
           git add version.txt
+
           if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Auto version bump"
             git push
           fi
