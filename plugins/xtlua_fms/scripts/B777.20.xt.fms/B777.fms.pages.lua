@@ -1,8 +1,8 @@
 ---@diagnostic disable: assign-type-mismatch
 --[[
 *****************************************************************************************
-*        COPYRIGHT � 2020 Mark Parker/mSparks CC-BY-NC4
-*         Converted for 777 by remenkemi 
+*        COPYRIGHT © 2020 Mark Parker/mSparks CC-BY-NC4
+*         Converted for 777 by remenkemi
 *****************************************************************************************
 ]]
 --Marauder28
@@ -120,7 +120,7 @@ function fmsFunctions.setpage(fmsO,value) -- set page
 end
 
 function fmsFunctions.getdata(fmsO,value) -- getdata
-	local data = ""
+	local data
 	if value == "gpspos" then
 		data = fmsModules["data"].pos
 	elseif value == "airportpos" then
@@ -379,7 +379,7 @@ function fmsFunctions.setdata(fmsO,value)
 		setFMSData("fltdep",dep)
 		setFMSData("fltdst",dst)
 	elseif value=="clbspd" then
-		if validateSpeed(fmsO["scratchpad"]) ==false then 
+		if validateSpeed(fmsO["scratchpad"]) ==false then
 			fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
 		else
 			setFMSData("clbspd",fmsO["scratchpad"])
@@ -387,7 +387,7 @@ function fmsFunctions.setdata(fmsO,value)
 	elseif value=="clbtrans" then
 		spd=string.sub(fmsO["scratchpad"],1,3)
 		alt=string.sub(fmsO["scratchpad"],5)
-		if validateSpeed(spd) ==false then 
+		if validateSpeed(spd) ==false then
 			fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
 		else
 			setFMSData("transpd",spd)
@@ -923,16 +923,16 @@ function fmsFunctions.setDref(fmsO,value)
 
 	----- SPARKY 744 ----------
 
-  if value=="VNAVS1" and B777DR_ap_vnav_system ~=1.0 then B777DR_ap_vnav_system=1 return elseif value=="VNAVS1" then B777DR_ap_vnav_system=0 return end 
-  if value=="VNAVS2" and B777DR_ap_vnav_system ~=2.0 then B777DR_ap_vnav_system=2 return elseif value=="VNAVS2" then B777DR_ap_vnav_system=0 return end 
+  if value=="VNAVS1" and B777DR_ap_vnav_system ~=1 then B777DR_ap_vnav_system=1 return elseif value=="VNAVS1" then B777DR_ap_vnav_system=0 return end 
+  if value=="VNAVS2" and B777DR_ap_vnav_system ~=2 then B777DR_ap_vnav_system=2 return elseif value=="VNAVS2" then B777DR_ap_vnav_system=0 return end 
   if value=="VNAVSPAUSE" then 
-	if B777DR_ap_vnav_pause>0 then 
+	if B777DR_ap_vnav_pause>0 then
 		B777DR_ap_vnav_pause=0
 	else
-		B777DR_ap_vnav_pause=1 
-	end 
-	return 
-	end 
+		B777DR_ap_vnav_pause=1
+	end
+	return
+	end
   if value=="CHOCKS" then
 	B777DR__gear_chocked = 1 - B777DR__gear_chocked
 	--Stop refueling operation if CHOCKS are removed
@@ -948,28 +948,27 @@ function fmsFunctions.setDref(fmsO,value)
 	if numVal>999 then numVal=999 end
 	if numVal<=1 then numVal=1 end
 	B777DR_ap_vnav_pause=numVal
-	return 
+	return
   end
 
 
- 	
   if value=="TO" then toderate=0 clbderate=0 return  end
   if value=="TO1" then toderate=1 clbderate=1 return  end
   if value=="TO2" then toderate=2 clbderate=2 return  end
   if value=="CLB" then clbderate=0 return  end
   if value=="CLB1" then clbderate=1 return  end
   if value=="CLB2" then clbderate=2  return end
-  if value=="ILS" then 
+  if value=="ILS" then
     if findILS(fmsO["scratchpad"])==false then fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) end -- INVALID ENTRY
-    fmsO["scratchpad"]="" 
-    return 
+    fmsO["scratchpad"]=""
+    return
   end
   local modes=B777DR_radioModes
   if value=="VORL" and val==nil then B777DR_radioModes=replace_char(2,modes,"A") fmsO["scratchpad"]="" return end
   if value=="VORR" and val==nil then B777DR_radioModes=replace_char(3,modes,"A") fmsO["scratchpad"]="" return end
    if val==nil or (value=="CRSL" and modes:sub(2, 2)=="A") or (value=="CRSR" and modes:sub(3, 3)=="A") then
      fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     return 
+     return
    end
  --print(val)
   if value=="VORL" then B777DR_radioModes=replace_char(2,modes,"M") simDR_radio_nav_freq_hz[2]=val*100  end
@@ -981,22 +980,22 @@ function fmsFunctions.setDref(fmsO,value)
   if value=="V1" then
 	if val<100 or val>200 then
 		fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     	return 
+     	return
 	end
-	B777DR_airspeed_V1=val 
+	B777DR_airspeed_V1=val
   end
   if value=="VR" then
 	if val<100 or val>200 then
 		fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     	return 
+     	return
 	end
-	
+
 	B777DR_airspeed_Vr=val 
   end
   if value=="V2" then
 	if val<100 or val>200 then
 		fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     	return 
+     	return
 	end
 	B777DR_airspeed_V2=val 
   end

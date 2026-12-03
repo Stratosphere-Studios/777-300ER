@@ -2,18 +2,55 @@
 	"folders": [
 		{
 			"path": "."
-		},
-		{
-			"path": "../project-files"
-		},
-		{
-			"path": "../Stratosphere-Liveries"
 		}
+		// {
+		// 	"path": "../project-files"
+		// },
+		// {
+		// 	"path": "../Stratosphere-Liveries"
+		// }
 	],
 	"settings": {
+		"Lua.runtime.version": "LuaJIT",
 		"Lua.diagnostics.disable": [
 			"lowercase-global",
-			"undefined-global"
+			"undefined-global",
+			"deprecated",
+			"need-check-nil",
+			"duplicate-set-field",
+			"param-type-mismatch",
+			"cast-local-type"
+		],
+		"Lua.diagnostics.globals": [
+			"find_dataref",
+			"deferred_dataref",
+			"find_command",
+			"deferred_command",
+			"SIM_PERIOD"
+		],
+		"Lua.workspace.ignoreDir": [
+			"plugins/SASLFree/",
+			"json.lua",
+			"code/"
+		],
+		"luahelper.base.ignoreFileOrDir": [
+			"plugins/SASLFree/",
+			"json.lua",
+			"code/"
+		],
+		"luacheck.globals": [
+			"find_dataref",
+			"deferred_dataref",
+			"find_command",
+			"deferred_command",
+			"SIM_PERIOD"
+		],
+		"luacheck.ignore": [
+			"111",
+			"112",
+			"113",
+			"212",
+			"631"
 		]
-	}
+	}	
 }

@@ -11,6 +11,11 @@ function deferred_dataref(name, nilType, callFunction)
     return find_dataref(name)
 end
 
+function refreshDR(dataref)
+    local temp = dataref
+    return temp; -- this is pretty much for linting purposes. should remove
+end
+
 _G.utils = {}
 
 function utils.animate(target, variable, speed)
@@ -37,7 +42,7 @@ end
 
 function utils.tableLen(T) --Returns length of a table
 	local idx = 0
-	for i in pairs(T) do idx = idx + 1 end
+	for _ in pairs(T) do idx = idx + 1 end
 	return idx
 end
 
