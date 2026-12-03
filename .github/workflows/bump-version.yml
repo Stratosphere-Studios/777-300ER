@@ -1,29 +1,25 @@
 name: bump-version
+on:
+  push:
+    branches: [master]
 
-# Controls when the workflow will run
-on: [workflow_dispatch]
+permissions:
+  contents: write
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  version-bump:
-    # The type of runner that the job will run on
+  bump:
     runs-on: ubuntu-latest
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
-      # Runs a set of commands using the runners shell
-      - name: Configure name and email
+        with:
+          fetch-depth: 0
+      - name: Bump version
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Save version file
-        run: |
-          BRANCH="$(git branch --show-current)"
-          COMMIT="$(git rev-list --count HEAD)"
-          echo "Branch: ${BRANCH}
-          Commit: ${COMMIT}" >| version.txt
-      - name: Push and commit
-        run: |
-          git commit -m "Auto version bump" -a
-          git push
+          printf 'Branch: master\nCommit: %s\n' "$(( $(git rev-list --count HEAD) + 1 ))" > version.txt
+          git add version.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto version bump"
+            git push
+          fi
