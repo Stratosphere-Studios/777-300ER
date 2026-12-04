@@ -1,20 +1,20 @@
 # **Stratosphere Studios 777-300ER**
 
 Freeware Boeing 777-300ER & ERSF for the X-Plane 12 flight simulator by Stratosphere Studios.
+For screenshots, see our [forum page.](https://forums.x-plane.org/files/file/77356-wip-stratosphere-studios-777-300erersf-for-x-plane-12/)
 
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>
 
 [![Discord](https://img.shields.io/discord/806746926854176789.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/eU2vWCtmFX)
-<br> [Our Discord Server](https://discord.gg/eU2vWCtmFX)
 
 ## Installation
 
 **IMPORTANT: read the FAQ and the OS-specific instructions!**
 
-Go to our [GitHub repository](https://GitHub.com/Stratosphere-Studios/777-300ER), click the green "Сode" button, then click "Download Zip". This version gets updated frequently.
+Go to our [GitHub repository](https://github.com/Stratosphere-Studios/777-300ER), click the green "Сode" button, then click "Download Zip". This version gets updated frequently.
 Then extract the aircraft and move it to your X-Plane aircraft folder as with any other aircraft.
 
-If the GitHub download doesn't finish or gives you an error when trying to extract, you can use the [alternate Google Drive download](https://bit.ly/Strato777_alt_download_GDrive). This version lags behind the GitHub one.
+If the GitHub download doesn't finish or gives you an error when trying to extract, you can use the [alternate Google Drive download.](https://bit.ly/Strato777_alt_download_GDrive) This version lags behind the GitHub one.
 
 We suggest using GitHub Desktop to keep the aircraft updated without needing to redownload it every time.
 
