@@ -1,11 +1,12 @@
 # **Stratosphere Studios 777-300ER**
 
 Freeware Boeing 777-300ER & ERSF for the X-Plane 12 flight simulator by Stratosphere Studios.
-For screenshots, see our [forum page.](https://forums.x-plane.org/files/file/77356-wip-stratosphere-studios-777-300erersf-for-x-plane-12/)
 
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>
 
 [![Discord](https://img.shields.io/discord/806746926854176789.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/eU2vWCtmFX)
+
+For screenshots, see our [forum page.](https://forums.x-plane.org/files/file/77356-wip-stratosphere-studios-777-300erersf-for-x-plane-12/)
 
 ## Installation
 
