@@ -1,8 +1,8 @@
 ---@diagnostic disable: assign-type-mismatch
 --[[
 *****************************************************************************************
-*        COPYRIGHT © 2020 Mark Parker/mSparks CC-BY-NC4
-*         Converted for 777 by remenkemi
+*        COPYRIGHT � 2020 Mark Parker/mSparks CC-BY-NC4
+*         Converted for 777 by remenkemi 
 *****************************************************************************************
 ]]
 --Marauder28
@@ -120,7 +120,7 @@ function fmsFunctions.setpage(fmsO,value) -- set page
 end
 
 function fmsFunctions.getdata(fmsO,value) -- getdata
-	local data
+	local data = ""
 	if value == "gpspos" then
 		data = fmsModules["data"].pos
 	elseif value == "airportpos" then
@@ -379,7 +379,7 @@ function fmsFunctions.setdata(fmsO,value)
 		setFMSData("fltdep",dep)
 		setFMSData("fltdst",dst)
 	elseif value=="clbspd" then
-		if validateSpeed(fmsO["scratchpad"]) ==false then
+		if validateSpeed(fmsO["scratchpad"]) ==false then 
 			fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
 		else
 			setFMSData("clbspd",fmsO["scratchpad"])
@@ -387,7 +387,7 @@ function fmsFunctions.setdata(fmsO,value)
 	elseif value=="clbtrans" then
 		spd=string.sub(fmsO["scratchpad"],1,3)
 		alt=string.sub(fmsO["scratchpad"],5)
-		if validateSpeed(spd) ==false then
+		if validateSpeed(spd) ==false then 
 			fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
 		else
 			setFMSData("transpd",spd)
@@ -567,12 +567,8 @@ function fmsFunctions.setdata(fmsO,value)
 			print(getFMSData("irsLon").." "..lon)
 			setFMSData("irsLat",lat)
 			setFMSData("irsLon",lon)
-			irsSystem["irsLat"]=lat
-			irsSystem["irsLon"]=lon
-			irsSystem["setPos"]=true
 			fmsModules["data"]["initIRSLat"]=lat
 			fmsModules["data"]["initIRSLon"]=lon
-			B777DR_fmc_notifications[12]=0
 		else
 			fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
 		end
@@ -742,7 +738,7 @@ function fmsFunctions.setdata(fmsO,value)
 			end
 		elseif fmsO["scratchpad"] == "" then -- blank entry, autofill
 			fmsModules["data"].grwt = string.format("%3.1f", simDR_gross_wt_kgs / 1000)
-			sfmsModules["data"].zfw = string.format("%3.1f", (simDR_gross_wt_kgs - simDR_total_fuel_kgs) / 1000)
+			fmsModules["data"].zfw = string.format("%3.1f", (simDR_gross_wt_kgs - simDR_total_fuel_kgs) / 1000)
 			return
 		else
 			fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
@@ -850,7 +846,7 @@ function fmsFunctions.setdata(fmsO,value)
 			B777DR_backend_navaidInhibit1_in[idNum] = fmsO["scratchpad"]
 			fmsO["scratchpad"] = ""
 		else
-			fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+			fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		end
 		return
 	elseif value == "inhibitNavaid2" then
@@ -858,7 +854,7 @@ function fmsFunctions.setdata(fmsO,value)
 			B777DR_backend_navaidInhibit2_in[idNum] = fmsO["scratchpad"]
 			fmsO["scratchpad"] = ""
 		else
-			fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+			fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		end
 		return
 	elseif value == "inhibitVor1" then
@@ -866,7 +862,7 @@ function fmsFunctions.setdata(fmsO,value)
 			B777DR_backend_vorInhibit1_in[idNum] = fmsO["scratchpad"]
 			fmsO["scratchpad"] = ""
 		else
-			fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+			fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		end
 		return
 	elseif value == "inhibitVor2" then
@@ -874,7 +870,7 @@ function fmsFunctions.setdata(fmsO,value)
 			B777DR_backend_vorInhibit2_in[idNum] = fmsO["scratchpad"]
 			fmsO["scratchpad"] = ""
 		else
-			fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+			fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		end
 		return
 	end
@@ -891,19 +887,19 @@ function fmsFunctions.setDref(fmsO,value)
 			if B777DR_cdu_eicas_ctl[1] == 0 and B777DR_cdu_eicas_ctl[2] == 0 then
 				B777DR_cdu_eicas_ctl[0] = 1 - B777DR_cdu_eicas_ctl[0]
 			else
-				fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+				fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 			end
 		elseif fmsO.id == "fmsC" then
 			if B777DR_cdu_eicas_ctl[0] == 0 and B777DR_cdu_eicas_ctl[2] == 0 then
 				B777DR_cdu_eicas_ctl[1] = 1 - B777DR_cdu_eicas_ctl[1]
 			else
-				fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+				fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 			end
 		else
 			if B777DR_cdu_eicas_ctl[0] == 0 and B777DR_cdu_eicas_ctl[1] == 0 then
 				B777DR_cdu_eicas_ctl[2] = 1 - B777DR_cdu_eicas_ctl[2]
 			else
-				fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+				fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 			end
 		end
 		return
@@ -915,7 +911,7 @@ function fmsFunctions.setDref(fmsO,value)
 		elseif fmsO.id == "fmsR" then
 			B777DR_cdu_efis_ctl[1] = 1 - B777DR_cdu_efis_ctl[1]
 		else
-			fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+			fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		end
 		return
 	end
@@ -923,16 +919,16 @@ function fmsFunctions.setDref(fmsO,value)
 
 	----- SPARKY 744 ----------
 
-  if value=="VNAVS1" and B777DR_ap_vnav_system ~=1 then B777DR_ap_vnav_system=1 return elseif value=="VNAVS1" then B777DR_ap_vnav_system=0 return end 
-  if value=="VNAVS2" and B777DR_ap_vnav_system ~=2 then B777DR_ap_vnav_system=2 return elseif value=="VNAVS2" then B777DR_ap_vnav_system=0 return end 
+  if value=="VNAVS1" and B777DR_ap_vnav_system ~=1.0 then B777DR_ap_vnav_system=1 return elseif value=="VNAVS1" then B777DR_ap_vnav_system=0 return end 
+  if value=="VNAVS2" and B777DR_ap_vnav_system ~=2.0 then B777DR_ap_vnav_system=2 return elseif value=="VNAVS2" then B777DR_ap_vnav_system=0 return end 
   if value=="VNAVSPAUSE" then 
-	if B777DR_ap_vnav_pause>0 then
+	if B777DR_ap_vnav_pause>0 then 
 		B777DR_ap_vnav_pause=0
 	else
-		B777DR_ap_vnav_pause=1
-	end
-	return
-	end
+		B777DR_ap_vnav_pause=1 
+	end 
+	return 
+	end 
   if value=="CHOCKS" then
 	B777DR__gear_chocked = 1 - B777DR__gear_chocked
 	--Stop refueling operation if CHOCKS are removed
@@ -948,54 +944,55 @@ function fmsFunctions.setDref(fmsO,value)
 	if numVal>999 then numVal=999 end
 	if numVal<=1 then numVal=1 end
 	B777DR_ap_vnav_pause=numVal
-	return
+	return 
   end
 
 
+ 	
   if value=="TO" then toderate=0 clbderate=0 return  end
   if value=="TO1" then toderate=1 clbderate=1 return  end
   if value=="TO2" then toderate=2 clbderate=2 return  end
   if value=="CLB" then clbderate=0 return  end
   if value=="CLB1" then clbderate=1 return  end
   if value=="CLB2" then clbderate=2  return end
-  if value=="ILS" then
-    if findILS(fmsO["scratchpad"])==false then fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) end -- INVALID ENTRY
-    fmsO["scratchpad"]=""
-    return
+  if value=="ILS" then 
+    if findILS == nil or findILS(fmsO["scratchpad"])==false then fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) end -- INVALID ENTRY
+    fmsO["scratchpad"]="" 
+    return 
   end
   local modes=B777DR_radioModes
   if value=="VORL" and val==nil then B777DR_radioModes=replace_char(2,modes,"A") fmsO["scratchpad"]="" return end
   if value=="VORR" and val==nil then B777DR_radioModes=replace_char(3,modes,"A") fmsO["scratchpad"]="" return end
    if val==nil or (value=="CRSL" and modes:sub(2, 2)=="A") or (value=="CRSR" and modes:sub(3, 3)=="A") then
      fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     return
+     return 
    end
  --print(val)
-  if value=="VORL" then B777DR_radioModes=replace_char(2,modes,"M") simDR_radio_nav_freq_hz[2]=val*100  end
-  if value=="VORR" then B777DR_radioModes=replace_char(3,modes,"M") simDR_radio_nav_freq_hz[3]=val*100  end
-  if value=="CRSL" then simDR_radio_nav_obs_deg[2]=val end
-  if value=="CRSR" then simDR_radio_nav_obs_deg[3]=val end
-  if value=="ADFL" then simDR_radio_adf1_freq_hz=val end
-  if value=="ADFR" then simDR_radio_adf2_freq_hz=val end
+  if value=="VORL" then B777DR_radioModes=replace_char(2,modes,"M") simDR_nav1Freq=val*100  end
+  if value=="VORR" then B777DR_radioModes=replace_char(3,modes,"M") simDR_nav2Freq=val*100  end
+  if value=="CRSL" then simDR_nav1OBS=val end
+  if value=="CRSR" then simDR_nav2OBS=val end
+  if value=="ADFL" then simDR_adf1Freq=val end
+  if value=="ADFR" then simDR_adf2Freq=val end
   if value=="V1" then
 	if val<100 or val>200 then
 		fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     	return
+     	return 
 	end
-	B777DR_airspeed_V1=val
+	B777DR_airspeed_V1=val 
   end
   if value=="VR" then
 	if val<100 or val>200 then
 		fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     	return
+     	return 
 	end
-
+	
 	B777DR_airspeed_Vr=val 
   end
   if value=="V2" then
 	if val<100 or val>200 then
 		fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
-     	return
+     	return 
 	end
 	B777DR_airspeed_V2=val 
   end
@@ -1028,7 +1025,7 @@ function fmsFunctions.selectWPT(fmsO, wpt)
 		print("selected. returning to previous: "..fmsModules[fmsO.id]["prevPage"])
 		fmsFunctions["setpage"](fmsO,fmsModules[fmsO.id]["prevPage"])
 	else
-		fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+		fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 	end
 end
 
@@ -1154,7 +1151,7 @@ function fmsFunctions.setpage2(fmsO, value)
 			end
 			return
 		end
-		fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+		fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		return
 	end
 
@@ -1163,7 +1160,7 @@ function fmsFunctions.setpage2(fmsO, value)
 		if B777DR_cdu_eicas_ctl[idNum] == 1 then
 			fmsFunctions["setpage"](fmsO,value)
 		else
-			fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+			fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		end
 		return
 	end
@@ -1173,16 +1170,16 @@ function fmsFunctions.setpage2(fmsO, value)
 			if B777DR_cdu_efis_ctl[0] == 1 then
 				fmsFunctions["setpage"](fmsO,value)
 			else
-				fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+				fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 			end
 		elseif fmsO.id == "fmsR" then
 			if B777DR_cdu_efis_ctl[1] == 1 then
 				fmsFunctions["setpage"](fmsO,value)
 			else
-				fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+				fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 			end
 		else
-			fmsModules[fmsModule]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
+			fmsModules[fmsO.id]:notify("advs", advsMsgs[18]) -- KEY/FUNCTION INOP
 		end
 		return
 	end

@@ -227,7 +227,7 @@ function adaptPopupsPositions(diffX, diffY, ratioX, ratioY)
         end
         if pinOption[2] then
             currentPosition[2] = currentPosition[2] + diffY
-            if propportionalOption then
+            if proportionalOption then
                 currentPosition[2] = currentPosition[2] - (currentPosition[4] - oldSize[2])
             end
         end
