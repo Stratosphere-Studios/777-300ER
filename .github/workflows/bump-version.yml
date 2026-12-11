@@ -43,7 +43,9 @@ jobs:
           git sparse-checkout set --no-cone /version.txt
           git checkout "$BRANCH"
 
-          printf 'Branch: %s\nCommit: %s\n' "$BRANCH" "$(( $(git rev-list --count HEAD) + 1 ))" > version.txt
+          COUNT="$(( $(git rev-list --count HEAD) + 1 ))"
+          HASH="$(git rev-parse HEAD)"
+          printf 'Branch: %s\nCommit: %s\nPrevious Hash: %s\n' "$BRANCH" "$COUNT" "$HASH" > version.txt
           git add version.txt
 
           if ! git diff --cached --quiet; then
