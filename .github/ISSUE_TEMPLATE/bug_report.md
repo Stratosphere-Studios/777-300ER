@@ -39,5 +39,5 @@ If applicable, add screenshots or videos to help explain your problem. Don't for
 2. Check the issue has not already been reported
 3. Try restarting your sim
 4. Try reinstalling the latest version of the 777
-5. Send a report either here or in the support-forum channel on Discord if none of the above work.
+5. Send a report either here or in our Discord `support-forum` channel if none of the above work.
 **Make sure you have read the readme instructions BEFORE you post this issue. If you still have the issue, please ensure you have filled out all entries above with CLEAR, CONCISE answers. If so, you may delete this section and post your issue. Deleting this message shows that you have read the readme!**
