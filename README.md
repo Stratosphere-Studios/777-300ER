@@ -17,15 +17,15 @@ Then extract the aircraft and move it to your X-Plane aircraft folder as with an
 
 If the GitHub download doesn't finish or gives you an error when trying to extract, you can use the [alternate Google Drive download.](https://bit.ly/Strato777_alt_download_GDrive) This version lags behind the GitHub one.
 
-We suggest using GitHub Desktop to keep the aircraft updated without needing to redownload it every time.
+We suggest using GitHub Desktop to keep the aircraft updated without needing to re-download it every time.
 
 ### Windows
 
 - You'll need to install [C++ Support](https://aka.ms/vs/16/release/vc_redist.x64.exe) to use this aircraft if your computer doesn't have it. (It probably already does!)
 
-- Some Windows antivirus software (esp. Bitdefender) may flag [this line of code](https://GitHub.com/Stratosphere-Studios/777-300ER/blob/c9f135bee93d9ad0f5cbca2f85f58aaca06fbb03/plugins/xtlua_fms/scripts/B777.30.xt.simconfig/B777.30.xt.simconfig.lua#L205C11-L205C11) as malware. This is a false positive and you should add it to your antivirus's exceptions. This 777 uses a built-into-Windows program called mshta.exe to display a popup notification when first loading the aircraft and when aircraft configurations are reset. Some antiviruses block any use of mshta.exe since it _can_ be used maliciously. However, in our case, it simply triggers pop-up notifications. This project is fully open source and anyone may check the source code if he/she wishes. We are working on a workaround for this.
+- Some Windows antivirus software (eg. Bitdefender) may flag [this line of code](https://GitHub.com/Stratosphere-Studios/777-300ER/blob/c9f135bee93d9ad0f5cbca2f85f58aaca06fbb03/plugins/xtlua_fms/scripts/B777.30.xt.simconfig/B777.30.xt.simconfig.lua#L205C11-L205C11) as malware. This is a false positive and you should add it to your antivirus's exceptions. This 777 uses a built-into-Windows program called mshta.exe to display a popup notification when first loading the aircraft and when aircraft configurations are reset. Some antiviruses block any use of mshta.exe since it _can_ be used maliciously. However, in our case, it simply triggers pop-up notifications. This project is fully open source and anyone may check the source code if he/she wishes. We are working on a workaround for this.
 
-### Mac
+### MacOS
 
 MacOS blocks the plugins if they haven't been whitelisted since we don't pay their $100/year developer fee. The plugins will be need to be whitelisted each time the plane is installed or updated. Whitelisting instructions:
 
@@ -42,19 +42,19 @@ No further steps are required.
 
 ## Contributing
 
-Please feel free to fork, modify, and make a pull request if you want to make any changes, fixes, or new features to the aircraft.
+Please feel free to fork, modify, and make a pull request if you want to make any changes, fixes, or new features to the aircraft, as well as filing issues and feature requests.
 
-Anyone can also help by reporting issues, bugs, or improvements in the issues tab.
+Anyone can also help by reporting issues, bugs, improvements, and any other feedback in the issues tab or on Discord. Please use the respective issue templates and make sure to include the information requested.
 
-We have a Git hook that automatically updates the version.txt file when you commit. To enable it, please run `git config core.hooksPath .githooks` in the repo folder after cloning.
+If you are a livery painter and want to add your livery to the repository, please create a pull request to the [livery repo](https://GitHub.com/Stratosphere-Studios/Stratosphere-Liveries). If you aren't familiar with GitHub, just send it to us on Discord and we can add it. The paintkit is located in that repo. If you'd like livery ideas, please take a look at the `livery-requests` channel in our Discord server, where you can see what liveries people have been requesting. Note that while the exterior modeling is mostly complete, it's still subject to some changes.
 
-If you want to continue contributing on a longer term or are working on a big project and need to collaborate, please join our Discord server for easier communication. We're especially looking for FMOD sound and flightmodel developers, but we'd appreciate any help!
+We have a Git hook that automatically updates the version.txt file when you commit if you're on Linux. To enable it, please run `git config core.hooksPath .githooks` in the repo folder after cloning.
+
+If you want to continue contributing on a longer term or are working on a bigger task, please contact us to collaborate, and even join our Discord server for easier communication. We're especially looking for flightmodel developers, but we'd appreciate any help!
 
 We cannot guarantee we will merge your changes, especially if you rewrite large parts of the aircraft, it's low effort/ai slop, have too many changes in one pull request, or have too many edit conflicts. Therefore, please let us know if you plan to do anything major so we can collaborate. A full contributing guideline document will be made soon.
 
 The 777_systems plugin source code is available [here.](https://github.com/Stratosphere-Studios/FMC-backend-plugin)
-
-If you are a livery painter and want to add your livery to the repository, please create a pull request to the [livery repo](https://GitHub.com/Stratosphere-Studios/Stratosphere-Liveries) and we'll add it if it meets our standards. (and if it doesn't, we'll provide feedback to help!). If you aren't familiar with GitHub, just send it to us on Discord and we can add it. The paintkit is located in the repo. There's a channel in the Discord server named "livery-requests" where you can see what liveries people want. Note that while the exterior modeling is mostly complete, it's still subject to some changes.
 
 ## Current development status (as of December 2026)
 
