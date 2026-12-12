@@ -50,7 +50,9 @@ We have a Git hook that automatically updates the version.txt file when you comm
 
 If you want to continue contributing on a longer term or are working on a big project and need to collaborate, please join our Discord server for easier communication. We're especially looking for FMOD sound and flightmodel developers, but we'd appreciate any help!
 
-We cannot guarantee we will merge your changes, especially if you rewrite large parts of the aircraft, it's low effort/ai slop, have too many chagnes in one pull request, or have too many edit conflicts. Therefore, please let us know if you plan to do anything major so we can collaborate. A full contributing guideline document will be made soon.
+We cannot guarantee we will merge your changes, especially if you rewrite large parts of the aircraft, it's low effort/ai slop, have too many changes in one pull request, or have too many edit conflicts. Therefore, please let us know if you plan to do anything major so we can collaborate. A full contributing guideline document will be made soon.
+
+The 777_systems plugin source code is available [here.](https://github.com/Stratosphere-Studios/FMC-backend-plugin)
 
 If you are a livery painter and want to add your livery to the repository, please create a pull request to the [livery repo](https://GitHub.com/Stratosphere-Studios/Stratosphere-Liveries) and we'll add it if it meets our standards. (and if it doesn't, we'll provide feedback to help!). If you aren't familiar with GitHub, just send it to us on Discord and we can add it. The paintkit is located in the repo. There's a channel in the Discord server named "livery-requests" where you can see what liveries people want. Note that while the exterior modeling is mostly complete, it's still subject to some changes.
 
