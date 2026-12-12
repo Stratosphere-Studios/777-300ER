@@ -1,6 +1,6 @@
 --[[
 *****************************************************************************************
-*        COPYRIGHT © 2020 Mark Parker/mSparks CC-BY-NC4
+*        COPYRIGHT � 2020 Mark Parker/mSparks CC-BY-NC4
 *     Converted from Sparky744 to Stratosphere 777 by remenkemi 
 *****************************************************************************************
 ]]
@@ -54,6 +54,10 @@ simDR_acf_m_jettison  	            = find_dataref("sim/aircraft/weight/acf_m_jet
 simDR_m_jettison  		            = find_dataref("sim/flightmodel/weight/m_jettison")
 simDR_nav1Freq                      = find_dataref("sim/cockpit/radios/nav1_freq_hz")
 simDR_nav2Freq                      = find_dataref("sim/cockpit/radios/nav2_freq_hz")
+simDR_nav1OBS                       = find_dataref("sim/cockpit/radios/nav1_obs_degm")
+simDR_nav2OBS                       = find_dataref("sim/cockpit/radios/nav2_obs_degm")
+simDR_adf1Freq                      = find_dataref("sim/cockpit/radios/adf1_freq_hz")
+simDR_adf2Freq                      = find_dataref("sim/cockpit/radios/adf2_freq_hz")
 B777DR_iru_status                   = find_dataref("Strato/B777/flt_mgmt/iru/status")
 B777DR_iru_mode_sel_pos             = find_dataref("Strato/B777/flt_mgmt/iru/mode_sel_dial_pos")
 
@@ -73,6 +77,7 @@ simDR_efis_terr                        = find_dataref("sim/cockpit2/EFIS/EFIS_te
 simDR_efis_tfc                         = find_dataref("sim/cockpit2/EFIS/EFIS_tcas_on")
 simDR_efis_arpt                        = find_dataref("sim/cockpit2/EFIS/EFIS_airport_on")
 simDR_efis_fix                         = find_dataref("sim/cockpit2/EFIS/EFIS_fix_on")
+simDR_efis_wxr                         = find_dataref("sim/cockpit2/EFIS/EFIS_weather_on")
 simDR_efis_wxr_fo                      = find_dataref("sim/cockpit2/EFIS/EFIS_weather_on_copilot")
 simDR_efis_terr_fo                     = find_dataref("sim/cockpit2/EFIS/EFIS_terrain_on_copilot")
 simDR_efis_tfc_fo                      = find_dataref("sim/cockpit2/EFIS/EFIS_tcas_on_copilot")
@@ -80,6 +85,16 @@ simDR_efis_arpt_fo                     = find_dataref("sim/cockpit2/EFIS/EFIS_ai
 simDR_efis_fix_fo                      = find_dataref("sim/cockpit2/EFIS/EFIS_fix_on_copilot")
 B777DR_nd_sta                          = find_dataref("Strato/777/EFIS/sta")
 B777DR_pfd_mtrs                        = find_dataref("Strato/777/displays/mtrs")
+
+-- Weather radar (X-Plane 12.3+). Left/right element = captain/first officer.
+simDR_efis_wxr_mode                    = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_mode"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_mode_copilot")}
+simDR_efis_wxr_gain                    = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_gain"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_gain_copilot")}
+simDR_efis_wxr_tilt                    = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_tilt"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_tilt_copilot")}
+simDR_efis_wxr_scan                    = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_multiscan"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_multiscan_copilot")}
+simDR_efis_wxr_auto_tilt               = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_auto_tilt"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_auto_tilt_copilot")}
+simDR_efis_wxr_stab                    = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_stab"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_stab_copilot")}
+simDR_efis_wxr_gcs                     = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_gcs"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_gcs_copilot")}
+simDR_efis_wxr_pws                     = {find_dataref("sim/cockpit2/EFIS/EFIS_weather_pws"), find_dataref("sim/cockpit2/EFIS/EFIS_weather_pws_copilot")}
 
 simDR_total_fuel_kgs                   = find_dataref("sim/flightmodel/weight/m_fuel_total")
 simDR_gross_wt_kgs                     = find_dataref("sim/flightmodel/weight/m_total")
