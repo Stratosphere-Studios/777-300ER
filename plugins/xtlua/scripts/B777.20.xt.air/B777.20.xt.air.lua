@@ -297,6 +297,7 @@ function updateConsumption()
     packR.consumption = packR.flow and packR.actConsumption or 0
     trimL.consumption = trimL.flow and trimL.actConsumption or 0
     trimR.consumption = trimR.flow and trimR.actConsumption or 0
+    
 end
 
 function autoManager()
